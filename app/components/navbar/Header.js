@@ -34,7 +34,7 @@ export default function Header() {
       </div>
 
       <div className="flex items-center gap-11">
-        <div className="flex items-center gap-4 h-[42px]">
+        <div className="flex items-center gap-6 h-[42px]">
           {/* Search Box */}
           <div
             className="flex items-center rounded-sm p-[0.6px] h-full"
@@ -69,7 +69,8 @@ export default function Header() {
             </div>
           </div>
 
-          <button className="flex items-center bg-white/5 border border-[#ADB7D2] px-2 py-1 rounded-sm hover:bg-white/10">
+          {/* Filter Button */}
+          <button className="flex items-center bg-white/5 border h-full border-[#ADB7D2] px-2 py-1 rounded-sm hover:bg-white/10">
             <FilterTextIcon color="#F0F0F0" className="w-5 h-5" />
             <span className="text-[#F0F0F0] text-[14px] font-normal leading-[1.11]">
               Filter
