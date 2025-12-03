@@ -1,8 +1,4 @@
-// import React from "react";
-// export default function Header() {
-//   return <div className="max-h-[42px]">Header</div>;
-// }
-
+import React from "react";
 import HomeIcon from "../icons/navbar/HomeIcon";
 import ArrowIcon from "../icons/navbar/ArrowIcon";
 import SearchIcon from "../icons/navbar/SearchIcon";
@@ -18,7 +14,7 @@ const exo2 = Exo_2({
   variable: "--font-exo2",
 });
 
-export default function Header() {
+export default function TopActionBar() {
   return (
     <header className="w-full h-[42px] flex items-center justify-between bg-[#060A10]">
       {/* LEFT: Breadcrumbs */}
