@@ -1,16 +1,16 @@
 import React from "react";
 
 export default function ChargersIcon({
-  size = 24,
+  width = 24,
+  height = 24,
   color = "#F0F0F0",
-  // color = "#87C445",
   className = "",
   ...props
 }) {
   return (
     <svg
-      width={size}
-      height={size}
+      width={width}
+      height={height}
       viewBox="0 0 24 24"
       fill="none"
       className={className}

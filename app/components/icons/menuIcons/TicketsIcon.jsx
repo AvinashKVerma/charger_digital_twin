@@ -1,15 +1,16 @@
 import React from "react";
 
 export default function TicketsIcon({
-  size = 25,
+  width = 25,
+  height = 25,
   color = "#F0F0F0",
   className = "",
   ...props
 }) {
   return (
     <svg
-      width={size}
-      height={size}
+      width={width}
+      height={height}
       viewBox="0 0 25 25"
       fill="none"
       className={className}

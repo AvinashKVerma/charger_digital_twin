@@ -1,7 +1,8 @@
 import React from "react";
 
 export default function PlusIcon({
-  size = 40,
+  width = 40,
+  height = 40,
   circleFill = "#87C445",
   plusFill = "#060A10",
   rotate = 0,
@@ -10,14 +11,14 @@ export default function PlusIcon({
   ...props
 }) {
   const strokeWidth = 2; // thickness of the plus
-  const center = size / 2;
-  const plusLength = size * 0.5; // length of the plus arms
+  const center = height / 2;
+  const plusLength = width * 0.5; // length of the plus arms
 
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
