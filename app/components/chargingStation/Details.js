@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import DoorIcon from "../icons/DoorIcon";
 import SwitchIcon from "../icons/SwitchIcon";
 import BrokenSwitchIcon from "../icons/BrokenSwitchIcon";
@@ -13,71 +14,23 @@ import AlarmsIcon from "../icons/menuIcons/AlarmsIcon";
 import BackArrowIcon from "../icons/chargerHeader/BackArrowIcon";
 
 export default function Details() {
-  const notifications = [
-    {
-      date: "13/06/2025",
-      time: "09:04:34",
-      code: "000004",
-      severity: "warning",
-      title: "OverCurrentFailure",
-    },
-    {
-      date: "13/06/2025",
-      time: "08:09:13",
-      code: "000013",
-      severity: "danger",
-      title: "The EVSE has no internet connectivity",
-    },
-    {
-      date: "13/06/2025",
-      time: "08:04:11",
-      code: "000015",
-      severity: "warning",
-      title: "PowerLoss",
-    },
-    {
-      date: "13/06/2025",
-      time: "07:32:46",
-      code: "001004",
-      severity: "warning",
-      title: "REMOTE_STOP",
-    },
-    {
-      date: "12/06/2025",
-      time: "22:04:34",
-      code: "000015",
-      severity: "danger",
-      title: "Power Loss",
-    },
-    {
-      date: "12/06/2025",
-      time: "22:01:42",
-      code: "001003",
-      severity: "warning",
-      title: "NFC_STOP",
-    },
-    {
-      date: "12/06/2025",
-      time: "20:48:14",
-      code: "002000",
-      severity: "warning",
-      title: "UNREGISTERED_THE_CARD",
-    },
-    {
-      date: "12/06/2025",
-      time: "20:12:52",
-      code: "001000",
-      severity: "warning",
-      title: "UNKNOW_STOP",
-    },
-    {
-      date: "12/06/2025",
-      time: "19:39:38",
-      code: "001004",
-      severity: "warning",
-      title: "REMOTE STOP",
-    },
-  ];
+  const [notifications, setNotifications] = useState([]);
+
+  useEffect(() => {
+    async function fetchNotifications() {
+      try {
+        const res = await fetch("/api/charger/123/notifications"); // change path if needed
+        if (!res.ok) throw new Error("Failed to fetch notifications");
+
+        const data = await res.json();
+        setNotifications(data);
+      } catch (error) {
+        console.error("Error fetching notifications:", error);
+      }
+    }
+
+    fetchNotifications();
+  }, []);
 
   return (
     <div className="flex-1 aspect-1170/747 flex gap-5 font-exo2">
@@ -370,41 +323,42 @@ export default function Details() {
           </span>
         </div>
         <div className="flex flex-col gap-2 overflow-y-scroll">
-          {notifications.map((item, index) => (
-            <div
-              key={index}
-              className="bg-[#101625] rounded-xl p-4 border border-[#1C253C] flex justify-between items-start flex-col w-full"
-            >
-              <div className="flex justify-between w-full">
-                <span className="text-[12px] text-[#8F99B2]">
-                  {item.date} | {item.time}
-                </span>
+          {notifications.length &&
+            notifications.map((item, index) => (
+              <div
+                key={index}
+                className="bg-[#101625] rounded-xl p-4 border border-[#1C253C] flex justify-between items-start flex-col w-full"
+              >
+                <div className="flex justify-between w-full">
+                  <span className="text-[12px] text-[#8F99B2]">
+                    {item.date} | {item.time}
+                  </span>
 
-                <div
-                  className={`flex items-center gap-1 px-1 py-0.5 rounded-md text-[10px] ${
-                    item.severity === "danger"
-                      ? "bg-[#3A1F25] text-[#FF4C52]"
-                      : "bg-[#2A2F1F] text-[#EAC74E]"
-                  }`}
-                >
-                  {item.severity === "danger" ? (
-                    <FaultsIcon color="#FF4C52" />
-                  ) : (
-                    <AlarmsIcon color="#FF9500" />
-                  )}
+                  <div
+                    className={`flex items-center gap-1 px-1 py-0.5 rounded-md text-[10px] ${
+                      item.severity === "danger"
+                        ? "bg-[#3A1F25] text-[#FF4C52]"
+                        : "bg-[#2A2F1F] text-[#EAC74E]"
+                    }`}
+                  >
+                    {item.severity === "danger" ? (
+                      <FaultsIcon color="#FF4C52" />
+                    ) : (
+                      <AlarmsIcon color="#FF9500" />
+                    )}
 
-                  <span>{item.code}</span>
+                    <span>{item.code}</span>
+                  </div>
+                </div>
+
+                <div className="flex justify-between w-full">
+                  <span className="text-[16px] text-[#EAEAEA] font-medium">
+                    {item.title}
+                  </span>
+                  <BackArrowIcon rotate={180} className="w-[26px] h-[26px]" />
                 </div>
               </div>
-
-              <div className="flex justify-between w-full">
-                <span className="text-[16px] text-[#EAEAEA] font-medium">
-                  {item.title}
-                </span>
-                <BackArrowIcon rotate={180} className="w-[26px] h-[26px]" />
-              </div>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
     </div>

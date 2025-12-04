@@ -11,7 +11,7 @@ import Footer from "./Footer";
 
 const Sidebar = () => {
   return (
-    <div className="bg-[#0D1829] w-[97px] h-screen border-r-[#383838] border-r-[0.5px] flex flex-col justify-between">
+    <div className="bg-[#0D1829] w-[97px] h-screen border-r-[#383838] border-r-[0.5px] flex flex-col justify-between z-10">
       <div className="flex flex-col">
         <div className="flex justify-center h-[130px] items-center">
           <Logo />

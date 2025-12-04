@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import ChargerGun from "./components/icons/chargingStation/ChargerGun";
 import ChargingStation from "./components/icons/chargingStation/ChargingStation";
 import LanIcon from "./components/icons/chargingStation/LanIcon";
@@ -14,7 +15,6 @@ import Status from "./components/chargingStation/Status";
 import CloudIcon from "./components/icons/chargingStation/CloudIcon";
 import HumidityIcon from "./components/icons/chargingStation/HumidityIcon";
 import BackArrowIcon from "./components/icons/chargerHeader/BackArrowIcon";
-import DoorIcon from "./components/icons/DoorIcon";
 import Details from "./components/chargingStation/Details";
 
 const statusClasses = {
@@ -37,6 +37,23 @@ const statusClasses = {
 };
 
 export default function Home() {
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    async function fetchStatus() {
+      try {
+        const res = await fetch("/api/charger/123/status"); // change path if needed
+        if (!res.ok) throw new Error("Failed to fetch notifications");
+
+        const data = await res.json();
+        setStatus(data);
+      } catch (error) {
+        console.error("Error fetching notifications:", error);
+      }
+    }
+
+    fetchStatus();
+  }, []);
+
   return (
     <div className="flex my-5">
       <div className="flex flex-col h-full w-[464px]">
@@ -66,14 +83,14 @@ export default function Home() {
               <div className="flex flex-col items-center">
                 <CloudIcon />
                 <span className="text-[12px] font-medium font-exo2 leading-[1.11] text-[#F0F0F0]">
-                  Cloudy
+                  {status.weather || "Clear"}
                 </span>
               </div>
               <div className="w-[61px] h-px bg-linear-to-r from-transparent via-[#ADB7D2] to-transparent"></div>
               <div className="flex items-center">
                 <TemperatureIcon width={17} height={17} color="#FFC933" />
                 <span className="font-exo2 text-[10px] font-medium leading-[1.11] text-[#F0F0F0]">
-                  37°
+                  {status.temperature}°
                   <span className="text-[#AEAEAE] text-[8px] font-normal">
                     C
                   </span>
@@ -92,9 +109,9 @@ export default function Home() {
             </div>
             <div className="absolute left-1/2 -translate-x-1/2 w-[223.28px] h-[579px] top-[68px] rounded-[10px] bg-[#0F111D]"></div>
             <div className="absolute top-[82px] left-1/2 -translate-x-1/2 w-[210px] h-[65px] rounded-xl bg-[#141824] flex items-center gap-[19px] justify-center">
-              <SimIcon active={false} variant="success" />
-              <LanIcon active={false} variant="" />
-              <WifiIcon active={true} variant="success" />
+              <SimIcon active={status?.connectivity?.sim} variant="success" />
+              <LanIcon active={status?.connectivity?.lan} variant="" />
+              <WifiIcon active={status?.connectivity?.wifi} variant="success" />
             </div>
 
             <div className="absolute top-[155px] left-1/2 -translate-x-1/2 w-[211px] h-[106px] rounded-xl bg-[#141824] grid grid-rows-[0.33fr_0.42fr] content-evenly">

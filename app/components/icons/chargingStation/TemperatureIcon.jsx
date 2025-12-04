@@ -5,6 +5,7 @@ export default function TemperatureIcon({
   height = 20,
   color = "#F0F0F0",
   mirror = false,
+  className = "",
   ...props
 }) {
   return (
@@ -13,16 +14,12 @@ export default function TemperatureIcon({
       height={height}
       viewBox="0 0 20 20"
       fill="none"
-      style={{
-        transform: mirror ? "scaleX(-1)" : "none",
-        transformOrigin: "center",
-      }}
+      className={`${mirror ? "scale-x-[-1]" : ""} ${className}`}
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
       <mask
         id="mask0_1_659"
-        style={{ maskType: "alpha" }}
         maskUnits="userSpaceOnUse"
         x="0"
         y="0"
