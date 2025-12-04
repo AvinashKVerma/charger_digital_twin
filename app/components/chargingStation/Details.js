@@ -358,7 +358,7 @@ export default function Details() {
           </div>
         </div>
       </div>
-
+      {/*  */}
       <div className="w-1/3 bg-[#0D111D] rounded-lg p-5 flex flex-col gap-4">
         <div className="flex justify-between">
           <span className="text-[14px] text-[#F0F0F0] flex gap-2">
