@@ -2,7 +2,6 @@ import React from "react";
 import TopActionBar from "./TopActionBar";
 import ChargerHeader from "./ChargerHeader";
 import ChargerDetailTabs from "./ChargerDetailTabs";
-import ThemeToggle from "../ThemeToggle";
 
 export default function Navbar() {
   return (
@@ -10,7 +9,6 @@ export default function Navbar() {
       <TopActionBar />
       <ChargerHeader />
       <ChargerDetailTabs />
-      <ThemeToggle />
     </div>
   );
 }
