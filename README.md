@@ -26,33 +26,28 @@ The project is built using the following libraries:
 
 ## Folder Structure
 
-Folder structure for the project:
-
+```text
 charge_digital_twin/
-├─ public/ # Static assets like images, SVGs, icons
+├─ public/                 # Static assets like images, SVGs, icons
 ├─ src/
-│ ├─ components/ # Reusable React components
-│ │ └─ icons/ # SVG icons converted to React components
-│ ├─ pages/ # Next.js pages (routes)
-│ ├─ styles/ # Global CSS / Tailwind styles
-│ └─ utils/ # Helper functions and utilities
-├─ .eslintrc.js # ESLint configuration
-├─ tailwind.config.js # Tailwind CSS configuration
-├─ postcss.config.js # PostCSS configuration
-├─ package.json # Project metadata and dependencies
-└─ README.md # Project documentation
+│  ├─ components/          # Reusable React components
+│  │  └─ icons/            # SVG icons converted to React components
+│  ├─ pages/               # Next.js pages (routes)
+│  ├─ styles/              # Global CSS / Tailwind styles
+│  └─ utils/               # Helper functions and utilities
+├─ .eslintrc.js            # ESLint configuration
+├─ tailwind.config.js      # Tailwind CSS configuration
+├─ postcss.config.js       # PostCSS configuration
+├─ package.json            # Project metadata and dependencies
+└─ README.md               # Project documentation
 
----
+How to Run the Project
 
-## How to Run the Project
+    Install dependencies
 
-1. **Install dependencies**
-
-   ```bash
-   npm install
+npm install
 
     Run in development mode
-   ```
 
 npm run dev
 
@@ -60,17 +55,17 @@ Open http://localhost:3000
 
 to view it in your browser.
 
-Build for production
+    Build for production
 
 npm run build
 
-Start production server
+    Start production server
 
 npm run start
 
-Lint the project
+    Lint the project
 
-    npm run lint
+npm run lint
 
 Assumptions
 
@@ -82,12 +77,31 @@ Assumptions
 
     All icons and static assets are stored under public/ and components/icons/.
 
+Design & Architecture Approach
+
+    Component-based Design: Modular and reusable components for icons, sidebar, navbar, and main layout.
+
+    Next.js App Router: Utilized for server-side rendering and routing.
+
+    Font Strategy: Google Fonts loaded as CSS variables for consistent typography across the app.
+
+    State Management: Lightweight, relying on React useState and props without external libraries.
+
+    Performance Optimization: React Compiler and memoization used where necessary to reduce re-renders.
+
+    SVG Conversion & Styling: All icons converted to React components with customizable props (size, color, mirroring). This project is styling-heavy, with careful design of layouts, backgrounds, gradients, and typography to achieve the desired visual fidelity.
+
 Design Challenges
 
-    SVG to React Conversion: Converting all icons to reusable React components while keeping them customizable (size, color, mirror effects).
+    SVG to React Conversion: Ensuring icons are reusable and customizable.
 
-    Responsive Design: Ensuring the UI scales properly across devices with Tailwind’s utility classes.
+    Performance Optimization: Balancing interactivity with minimal re-renders.
 
-    State Management: Lightweight approach without external state libraries; relies on React state and props.
+    State Propagation: Keeping state local and avoiding over-complication with global stores.
 
-    Performance Optimization: Using React Compiler and memoization where necessary to reduce re-renders.
+    Styling Complexity: Heavy use of Tailwind for precise UI designs, gradients, and layered backgrounds.
+
+Time Spent
+
+Approximately 48 hours to develop the project, including setup, layout, component creation, styling, and testing.
+```
