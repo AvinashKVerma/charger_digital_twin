@@ -4,7 +4,7 @@ import BrokenConnectionIcon from "../icons/chargingStation/BrokenConnectionIcon"
 
 export default function CircuitUI() {
   return (
-    <div className="absolute top-[332px] left-[139px] w-[211px] h-[136px] rounded-xl bg-[#141824] px-[7px] font-dm-sans">
+    <div className="absolute top-[332px] left-1/2 -translate-x-1/2 w-[211px] h-[136px] rounded-xl bg-[#141824] px-[7px] font-dm-sans">
       <div className="absolute h-5 top-7 border-b-0 border-[1.81px] left-1/2 w-[55%] -translate-x-1/2 border-[#3E4D6A]">
         <div className="absolute -top-1.5 left-[13.5%] rounded-xs w-[13px] h-2.5 bg-[#1B9BC9]">
           <span className="text-[#F0F0F0] text-[8px] absolute -top-3">FU1</span>

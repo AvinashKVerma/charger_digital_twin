@@ -4,6 +4,7 @@ const BackArrowIcon = ({
   width = 27,
   height = 27,
   color = "#F0F0F0",
+  rotate = 0,
   className = "",
   ...props
 }) => (
@@ -11,6 +12,7 @@ const BackArrowIcon = ({
     width={width}
     height={height}
     className={className}
+    style={{ transform: `rotate(${rotate}deg)` }}
     viewBox="0 0 27 27"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
