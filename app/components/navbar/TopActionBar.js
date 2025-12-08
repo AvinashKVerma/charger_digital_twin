@@ -16,7 +16,7 @@ const exo2 = Exo_2({
 
 export default function TopActionBar() {
   return (
-    <header className="w-full h-[42px] flex items-center justify-between bg-[#060A10]">
+    <header className="w-full h-[42px] flex items-center justify-between">
       {/* LEFT: Breadcrumbs */}
       <div className="flex items-center gap-3 text-[#F0F0F0] max-w-[212px] max-h-5">
         <HomeIcon className="w-5 h-5" />
