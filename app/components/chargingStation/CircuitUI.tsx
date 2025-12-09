@@ -1,4 +1,3 @@
-import React from "react";
 import ConnectionIcon from "../icons/chargingStation/ConnectionIcon";
 import BrokenConnectionIcon from "../icons/chargingStation/BrokenConnectionIcon";
 

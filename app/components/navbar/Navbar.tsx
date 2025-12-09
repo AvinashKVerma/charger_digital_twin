@@ -1,4 +1,3 @@
-import React from "react";
 import TopActionBar from "./TopActionBar";
 import ChargerHeader from "./ChargerHeader";
 import ChargerDetailTabs from "./ChargerDetailTabs";

@@ -1,4 +1,3 @@
-import React from "react";
 import HomeIcon from "../icons/navbar/HomeIcon";
 import ArrowIcon from "../icons/navbar/ArrowIcon";
 import SearchIcon from "../icons/navbar/SearchIcon";

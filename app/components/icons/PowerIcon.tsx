@@ -1,5 +1,3 @@
-import React from "react";
-
 const PowerIcon = ({
   width = 24,
   height = 24,

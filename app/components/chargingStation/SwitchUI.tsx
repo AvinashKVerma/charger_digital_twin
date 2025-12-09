@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function SwitchUI() {
   return (
     <div className="absolute top-[476px] left-1/2 -translate-x-1/2 w-[211px] h-[109px] rounded-xl bg-[#141824] px-1.5 py-[11px] font-dm-sans flex justify-between items-center">

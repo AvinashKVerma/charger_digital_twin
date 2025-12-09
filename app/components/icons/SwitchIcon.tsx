@@ -1,5 +1,3 @@
-import React from "react";
-
 const SwitchIcon = ({
   width = 16,
   height = 123,

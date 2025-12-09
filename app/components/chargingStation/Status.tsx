@@ -1,4 +1,3 @@
-import React from "react";
 import TemperatureIcon from "../icons/chargingStation/TemperatureIcon";
 import HumidityIcon from "../icons/chargingStation/HumidityIcon";
 

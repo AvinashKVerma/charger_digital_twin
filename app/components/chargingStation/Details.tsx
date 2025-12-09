@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DoorIcon from "../icons/DoorIcon";
 import SwitchIcon from "../icons/SwitchIcon";
 import BrokenSwitchIcon from "../icons/BrokenSwitchIcon";
@@ -19,7 +19,7 @@ export default function Details() {
   useEffect(() => {
     async function fetchNotifications() {
       try {
-        const res = await fetch("/api/charger/123/notifications"); // change path if needed
+        const res = await fetch("/api/charger/notifications/123"); // change path if needed
         if (!res.ok) throw new Error("Failed to fetch notifications");
 
         const data = await res.json();

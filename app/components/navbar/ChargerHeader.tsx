@@ -1,4 +1,3 @@
-import React from "react";
 import BackArrowIcon from "../icons/chargerHeader/BackArrowIcon";
 import EvStationIcon from "../icons/chargerHeader/EvStationIcon";
 import AddIcon from "../icons/chargerHeader/AddIcon";

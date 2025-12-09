@@ -1,4 +1,3 @@
-import React from "react";
 import Logo from "../icons/Logo";
 import DashboardIcon from "../icons/menuIcons/DashboardIcon";
 import HubIcon from "../icons/menuIcons/HubIcon";

@@ -2,6 +2,7 @@ import { Geist, Geist_Mono, Exo_2, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Sidebar from "./components/sidebar/Sidebar";
 import Navbar from "./components/navbar/Navbar";
+import StoreProvider from "./StoreProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,11 +39,13 @@ export default function RootLayout({ children }) {
       >
         <main className="bg-[#060A10] min-w-screen h-screen flex font-exo2 relative z-10">
           <div className="absolute z-0 opacity-40 top-0 right-0 w-full h-full bg-[radial-gradient(67.41%_74.21%_at_100%_0%,#103E84_0%,rgba(6,10,16,0)_70%)]"></div>
-          <Sidebar /> {/* no absolute */}
-          <div className="flex-1 flex flex-col p-10 overflow-y-scroll">
-            <Navbar />
-            <div className="flex-1 z-10">{children}</div>
-          </div>
+          <StoreProvider>
+            <Sidebar /> {/* no absolute */}
+            <div className="flex-1 flex flex-col p-10 overflow-y-scroll">
+              <Navbar />
+              <div className="flex-1 z-10">{children}</div>
+            </div>
+          </StoreProvider>
         </main>
       </body>
     </html>

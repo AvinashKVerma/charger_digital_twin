@@ -1,5 +1,3 @@
-import React from "react";
-
 const NotificationIcon = ({
   width = 20,
   height = 20,

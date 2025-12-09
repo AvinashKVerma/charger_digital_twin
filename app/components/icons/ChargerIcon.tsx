@@ -1,5 +1,3 @@
-import React from "react";
-
 const ChargerIcon = ({ width = 24, height = 18, className = "", ...props }) => (
   <svg
     width={width}

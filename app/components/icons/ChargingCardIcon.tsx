@@ -1,5 +1,3 @@
-import React from "react";
-
 const ChargingCardIcon = ({
   width = 44,
   height = 49,

@@ -1,5 +1,3 @@
-import React from "react";
-
 const DoorIcon = ({
   width = 26,
   height = 26,

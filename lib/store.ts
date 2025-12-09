@@ -1,8 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
+import chargerReducer from "./slices/chargerSlice";
+import statusReducer from "./slices/statusSlice";
 
 export const makeStore = () => {
   return configureStore({
-    reducer: {},
+    reducer: {
+      charger: chargerReducer,
+      status: statusReducer,
+    },
   });
 };
 
