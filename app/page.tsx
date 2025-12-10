@@ -14,6 +14,16 @@ export default function Home() {
     dispatch(fetchStatus());
   }, [dispatch]);
 
+  useEffect(() => {
+    const ws = new WebSocket("ws://localhost:3000/api/ws");
+
+    ws.onopen = () => console.log("CONNECTED");
+    ws.onmessage = (msg) => console.log("MSG:", msg.data);
+    ws.onclose = () => console.log("CLOSED");
+
+    return () => ws.close();
+  }, []);
+
   return (
     <div className="flex my-5">
       <ChargerView status={status} />
